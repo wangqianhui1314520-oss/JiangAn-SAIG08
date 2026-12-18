@@ -1,0 +1,9 @@
+PASS 1440 900 finish / skip / keyboard / storage-disabled
+PASS 1366 768 finish / skip / keyboard / storage-disabled
+PASS 1024 600 finish / skip / keyboard / storage-disabled
+PASS 768 1024 finish / skip / keyboard / storage-disabled
+PASS 390 844 finish / skip / keyboard / storage-disabled
+PASS 360 640 finish / skip / keyboard / storage-disabled
+PASS 740 360 finish / skip / keyboard / storage-disabled
+PASS 280 360 finish / skip / keyboard / storage-disabled
+PASS 32 scenarios; no JS errors, no external requests, no writes

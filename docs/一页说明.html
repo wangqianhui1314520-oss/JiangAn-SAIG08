@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<title>江岸 · 视觉辅助复核系统 | #08 一页说明</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#edf1f7;color:#142c47;font:10pt/1.63 "Microsoft YaHei",sans-serif}
+main{width:210mm;height:297mm;padding:12mm 14mm 9mm;margin:auto;background:white;display:flex;flex-flow:column;justify-content:space-between}
+header{border-top:5px solid #1057b4;padding-top:14px}header div,footer{display:flex;justify-content:space-between;color:#506881;font-size:9pt}
+header b{letter-spacing:1px;color:#1256ae}h1{font-size:23pt;line-height:1.38;margin:10px 0 3px;letter-spacing:.3px}
+p{margin:3px 0}h2{font-size:12pt;margin:0 0 6px}em{font:700 10pt Arial;color:#08796e;padding-right:9px}
+.metrics{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;border-radius:9px;background:#112b4b;color:#f9fcff;padding:15px 0}
+.metrics div{padding:0 15px;border-right:1px solid #3a526c}.metrics div:last-child{border:0}.metrics strong{display:block;font:bold 19pt Arial;color:#70e3cd;margin:4px 0}.metrics span{font-size:9pt;color:#d6e5f8}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}tr{border-bottom:1px solid #d8e2ec}td,th{text-align:left;padding:5px 9px}th{background:#eaf1fa}td:first-child{width:36%}td:nth-child(2){width:19%;font-weight:bold}
+.small{font-size:9pt;color:#455e77;margin-top:7px}
+.band{background:#eef7f6;padding:11px 15px;border-left:3px solid #168a7d;border-radius:0 6px 6px 0}
+.band p{margin:0}a{color:#1057b4;text-decoration:none}
+footer{font-size:8.5pt;border-top:1px solid #cfdae8;padding-top:9px}
+@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><main>
+<header><div><b>08　/　特殊装束与遮面提示</b><span>T01　公共安全视觉 AI　　 2026.12.18</span></div>
+<h1>江岸 · 视觉辅助复核系统</h1>
+<p>本地离线分析静态图片。仅提示可见证据，交由人工复核，不推断身份、意图或包裹内容。</p></header>
+<div class="metrics">
+<div>合成案例符合预期<strong>36 / 36</strong><span>本组准确率 100%</span></div>
+<div>正常场景误报<strong>0 / 30</strong><span>本组误报率 0%</span></div>
+<div>遮挡停留命中<strong>1 / 1</strong><span>7 张等间隔图片</span></div>
+<div>超大件命中<strong>4 / 4</strong><span>携带关系与比例</span></div></div>
+<section><h2><em>01</em>提示条件</h2>
+<p><b>全脸遮挡与停留　</b>整图定位后，局部复核是否为覆盖全脸的面具或头套。单图只标候选；同机位图片组按已知间隔、覆盖物位置连续性和场景一致性估算停留，默认阈值 30 秒。重复图片不累计。</p>
+<p><b>超大包裹　</b>需有托抱、肩扛等携带证据。包裹框长边与完整人体框高度的比值默认须达到 60%。尺寸是画面估算，不是物理测量。两项阈值均可配置，并非题面指定值。</p>
+<p><b>值班控制　</b>每次启动默认关闭，须在值班时段内手动启用。支持跨午夜，到期停止提示。仅留本地结构化记录，可清除；不保存导入原图，不做人脸识别、身份比对、服饰分类或自动处置。</p>
+</section>
+<section><h2><em>02</em>自测记录　·　60 张 AI 合成静态图片，36 个案例</h2>
+<table><thead><tr><th>测试内容</th><th>实测结果</th><th>统计口径</th></tr></thead><tbody>
+<tr><td>汉服 / cosplay / 帽子口罩</td><td>0 / 18 误报</td><td>分别 0/5、0/5、0/8，各含 1 组连拍</td></tr>
+<tr><td>其他正常与易混淆场景</td><td>0 / 12 误报</td><td>如手持面具、身旁有箱、小包裹</td></tr>
+<tr><td>单张面具照片</td><td>1 / 1 符合</td><td>检出遮挡，时间未知，无停留提示</td></tr>
+<tr><td>全脸遮挡停留 / 携带超大件</td><td>5 / 5 命中</td><td>各组图片只计一次；失败不计正确</td></tr>
+</tbody></table>
+<p class="small">素材：自制 JA08 Synthetic Scenes（OpenAI image_gen），未使用公开图片集、真人参考图或监控素材。4 组连拍均为模拟时间轴，每 5 秒一张。结果含开发和演示用例，不是独立盲测；样本量小，不能据此保证现场误报率 ≤5%。密集人群、小目标、遮挡或光线突变可能影响判断。每类每图只取一处主要候选。</p></section>
+<section><h2><em>03</em>软件与运行环境</h2>
+<p><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF">Qwen3-VL-4B-Instruct</a>（Q4_K_M + F16 视觉投影，Apache-2.0）· <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13435">llama.cpp b13435</a>（MIT）<br>Python 3.14.7（PSF）· FastAPI（MIT）· Uvicorn（BSD-3-Clause）· Pillow（MIT-CMU）· SQLite（公有领域）</p></section>
+<div class="band"><p><b>建议配置：</b>Windows 11 x64，16 GB 内存，支持 Vulkan 的 8 GB 独显，解压后预留 5 GB 空间。<br><b>本机实测：</b>i7-12700H / RTX 3070 Laptop 8 GB。模型就绪 9.28 秒，单图中位 1.14 秒，7 图组中位 9.97 秒。解压后运行“一键启动.bat”，等待模型就绪，再手动开启提示。</p></div>
+<footer><span>江岸区公安分局　/　竞赛演示版　·　仅限人工辅助复核</span><span>原始结果：docs/selftest.json　　01 / 01</span></footer>
+</main></html>

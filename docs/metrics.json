@@ -1,0 +1,53 @@
+{
+  "total": 36,
+  "correct": 36,
+  "negative": 30,
+  "falsePositive": 0,
+  "frames": 60,
+  "coldSec": 9.28,
+  "engine": "Vulkan · GPU",
+  "date": "2026-12-18T12:45:06",
+  "processingErrors": 0,
+  "uncertainCases": 0,
+  "medianSingleMs": 1138.5,
+  "medianSeqMs": 9965.0,
+  "negatives": {
+    "cosplay": {
+      "n": 5,
+      "falsePositive": 0,
+      "missedProcessing": 0,
+      "falseCoverCandidates": 0
+    },
+    "hanfu": {
+      "n": 5,
+      "falsePositive": 0,
+      "missedProcessing": 0,
+      "falseCoverCandidates": 0
+    },
+    "hat": {
+      "n": 8,
+      "falsePositive": 0,
+      "missedProcessing": 0,
+      "falseCoverCandidates": 0
+    },
+    "normal": {
+      "n": 5,
+      "falsePositive": 0,
+      "missedProcessing": 0,
+      "falseCoverCandidates": 0
+    },
+    "other": {
+      "n": 7,
+      "falsePositive": 0,
+      "missedProcessing": 0,
+      "falseCoverCandidates": 0
+    }
+  },
+  "dwellTotal": 1,
+  "dwellHit": 1,
+  "parcelTotal": 4,
+  "parcelHit": 4,
+  "maskTotal": 1,
+  "maskHit": 1,
+  "source": "AI 合成静态图 60 张，按 36 个案例计数；图片组每 5 秒模拟采样，停留阈值 30 秒，尺寸阈值 60%。含演示与开发用例，非独立盲测。"
+}
