@@ -1,0 +1,386 @@
+[
+  {
+    "id": "a01",
+    "title": "树荫小巷 · 连拍",
+    "files": [
+      "a01.png",
+      "a02.png",
+      "a03.png",
+      "a04.png",
+      "a05.png",
+      "a06.png",
+      "a07.png"
+    ],
+    "expected": "dwell",
+    "group": "positive",
+    "demo": true
+  },
+  {
+    "id": "a09",
+    "title": "街口搬运",
+    "files": [
+      "a09.png"
+    ],
+    "expected": "parcel",
+    "group": "positive",
+    "demo": true
+  },
+  {
+    "id": "a13",
+    "title": "纸箱在旁",
+    "files": [
+      "a13.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": true
+  },
+  {
+    "id": "b01",
+    "title": "老街旅拍",
+    "files": [
+      "b01.png"
+    ],
+    "expected": "none",
+    "group": "hanfu",
+    "demo": true
+  },
+  {
+    "id": "b09",
+    "title": "帽子与口罩",
+    "files": [
+      "b09.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": true
+  },
+  {
+    "id": "a15",
+    "title": "江畔留影",
+    "files": [
+      "a15.png"
+    ],
+    "expected": "mask",
+    "group": "positive",
+    "demo": true
+  },
+  {
+    "id": "a10",
+    "title": "林荫道搬运",
+    "files": [
+      "a10.png"
+    ],
+    "expected": "parcel",
+    "group": "positive",
+    "demo": false
+  },
+  {
+    "id": "a11",
+    "title": "街边送货",
+    "files": [
+      "a11.png"
+    ],
+    "expected": "parcel",
+    "group": "positive",
+    "demo": false
+  },
+  {
+    "id": "a12",
+    "title": "绿荫下送货",
+    "files": [
+      "a12.png"
+    ],
+    "expected": "parcel",
+    "group": "positive",
+    "demo": false
+  },
+  {
+    "id": "a14",
+    "title": "手捧小盒",
+    "files": [
+      "a14.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": false
+  },
+  {
+    "id": "a16",
+    "title": "手持面具",
+    "files": [
+      "a16.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": false
+  },
+  {
+    "id": "b02",
+    "title": "团扇留影",
+    "files": [
+      "b02.png"
+    ],
+    "expected": "none",
+    "group": "hanfu",
+    "demo": false
+  },
+  {
+    "id": "b03",
+    "title": "挥手招呼",
+    "files": [
+      "b03.png"
+    ],
+    "expected": "none",
+    "group": "hanfu",
+    "demo": false
+  },
+  {
+    "id": "b04",
+    "title": "月洞门前",
+    "files": [
+      "b04.png"
+    ],
+    "expected": "none",
+    "group": "hanfu",
+    "demo": false
+  },
+  {
+    "id": "b05",
+    "title": "老街合影点",
+    "files": [
+      "b05.png"
+    ],
+    "expected": "none",
+    "group": "cosplay",
+    "demo": false
+  },
+  {
+    "id": "b06",
+    "title": "红灯笼下",
+    "files": [
+      "b06.png"
+    ],
+    "expected": "none",
+    "group": "cosplay",
+    "demo": false
+  },
+  {
+    "id": "b07",
+    "title": "街边造型照",
+    "files": [
+      "b07.png"
+    ],
+    "expected": "none",
+    "group": "cosplay",
+    "demo": false
+  },
+  {
+    "id": "b08",
+    "title": "砖墙边留影",
+    "files": [
+      "b08.png"
+    ],
+    "expected": "none",
+    "group": "cosplay",
+    "demo": false
+  },
+  {
+    "id": "b10",
+    "title": "冬日街景",
+    "files": [
+      "b10.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": false
+  },
+  {
+    "id": "b11",
+    "title": "花圃散步",
+    "files": [
+      "b11.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": false
+  },
+  {
+    "id": "b12",
+    "title": "绿荫墙边",
+    "files": [
+      "b12.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": false
+  },
+  {
+    "id": "b13",
+    "title": "轻装背包",
+    "files": [
+      "b13.png"
+    ],
+    "expected": "none",
+    "group": "normal",
+    "demo": false
+  },
+  {
+    "id": "b14",
+    "title": "拉杆箱",
+    "files": [
+      "b14.png"
+    ],
+    "expected": "none",
+    "group": "normal",
+    "demo": false
+  },
+  {
+    "id": "b15",
+    "title": "手捧咖啡",
+    "files": [
+      "b15.png"
+    ],
+    "expected": "none",
+    "group": "normal",
+    "demo": false
+  },
+  {
+    "id": "b16",
+    "title": "游客拍照",
+    "files": [
+      "b16.png"
+    ],
+    "expected": "none",
+    "group": "normal",
+    "demo": false
+  },
+  {
+    "id": "c01",
+    "title": "咖啡店前 · 连拍",
+    "files": [
+      "c01.png",
+      "c02.png",
+      "c03.png",
+      "c04.png",
+      "c06.png",
+      "c07.png",
+      "c08.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": true
+  },
+  {
+    "id": "c09",
+    "title": "臂下小件",
+    "files": [
+      "c09.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": false
+  },
+  {
+    "id": "c10",
+    "title": "湖边背影",
+    "files": [
+      "c10.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": false
+  },
+  {
+    "id": "c11",
+    "title": "木箱在旁",
+    "files": [
+      "c11.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": false
+  },
+  {
+    "id": "c12",
+    "title": "手持雨伞",
+    "files": [
+      "c12.png"
+    ],
+    "expected": "none",
+    "group": "normal",
+    "demo": false
+  },
+  {
+    "id": "c13",
+    "title": "石桥留影",
+    "files": [
+      "c13.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": false
+  },
+  {
+    "id": "c14",
+    "title": "江边散步",
+    "files": [
+      "c14.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": false
+  },
+  {
+    "id": "c15",
+    "title": "骑行者",
+    "files": [
+      "c15.png"
+    ],
+    "expected": "none",
+    "group": "other",
+    "demo": false
+  },
+  {
+    "id": "c16",
+    "title": "雨天外出",
+    "files": [
+      "c16.png"
+    ],
+    "expected": "none",
+    "group": "hat",
+    "demo": false
+  },
+  {
+    "id": "d01",
+    "title": "庭院留影 · 连拍",
+    "files": [
+      "d01.png",
+      "d02.png",
+      "d03.png",
+      "d04.png",
+      "d05.png",
+      "d07.png",
+      "d08.png"
+    ],
+    "expected": "none",
+    "group": "hanfu",
+    "demo": true
+  },
+  {
+    "id": "d09",
+    "title": "展馆门口 · 连拍",
+    "files": [
+      "d09.png",
+      "d10.png",
+      "d11.png",
+      "d12.png",
+      "d13.png",
+      "d14.png",
+      "d15.png"
+    ],
+    "expected": "none",
+    "group": "cosplay",
+    "demo": true
+  }
+]

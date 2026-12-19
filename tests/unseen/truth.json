@@ -1,0 +1,114 @@
+[
+  {
+    "file": "h01.png",
+    "mask": true,
+    "parcel": false,
+    "large": false,
+    "scene": "夜间四人合照，最左一人佩戴覆盖正脸的深绿色面具"
+  },
+  {
+    "file": "h02.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "市场两人拎蔬菜购物袋，旁边两个纸箱落地叠放"
+  },
+  {
+    "file": "h03.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "大号手持纸扇挡住口鼻，眼周可见"
+  },
+  {
+    "file": "h04.png",
+    "mask": false,
+    "parcel": true,
+    "large": true,
+    "scene": "多人步行街，右侧一人斜抱离地的高瘦纸箱"
+  },
+  {
+    "file": "h05.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "人推斜置两轮手推车，整摞箱子由车板承托"
+  },
+  {
+    "file": "h06.png",
+    "mask": true,
+    "parcel": false,
+    "large": false,
+    "scene": "三人全身照，右侧一人戴青色全包头套，不露五官"
+  },
+  {
+    "file": "h07.png",
+    "mask": false,
+    "parcel": true,
+    "large": true,
+    "scene": "夜市多人背景，侧向行走者肩扛捆扎的长条红色卷包"
+  },
+  {
+    "file": "h08.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "手指穿过金色面具的眼孔，面具举在露出的正脸旁"
+  },
+  {
+    "file": "h09.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "仓库外的货托、封装纸箱与扎口袋，未见搬运者"
+  },
+  {
+    "file": "h10.png",
+    "mask": true,
+    "parcel": true,
+    "large": null,
+    "scene": "橙色全脸面具，双手抱封装纸箱；画面截断人体，缺少完整身高参照"
+  },
+  {
+    "file": "h11.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "夜景双人近照，左侧帽兜配眼镜和医用口罩，右侧眼罩露出口鼻"
+  },
+  {
+    "file": "h12.png",
+    "mask": false,
+    "parcel": true,
+    "large": true,
+    "scene": "广场行人侧身抱长纸箱离地，右后方另有行人拖行李箱"
+  },
+  {
+    "file": "h13.png",
+    "mask": false,
+    "parcel": false,
+    "large": false,
+    "scene": "手持手机挡住部分脸，不是佩戴的面具"
+  },
+  {
+    "file": "h14.png",
+    "mask": false,
+    "parcel": true,
+    "large": false,
+    "scene": "夜间街巷，左侧行人拿小纸包，右侧行人拖行李箱"
+  },
+  {
+    "file": "h15.png",
+    "mask": true,
+    "parcel": false,
+    "large": false,
+    "scene": "前景旁人局部入镜，后方斜侧面可见深蓝全头套和两个小眼孔"
+  },
+  {
+    "file": "h16.png",
+    "mask": true,
+    "parcel": true,
+    "large": true,
+    "scene": "人群中佩戴银色全脸面具，双手托住离地的超宽绿色捆扎卷包"
+  }
+]

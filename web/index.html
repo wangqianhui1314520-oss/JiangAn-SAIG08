@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>江岸 · 视觉辅助复核系统</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="max topbar">
+    <div class="brand"><img src="/mark.svg" alt="" width="37" height="37">江岸<span>视觉辅助复核系统</span></div>
+    <nav aria-label="主导航">
+      <button data-page="workspace" aria-current="page"><i data-icon="grid"></i>检测工作台</button>
+      <button data-page="reviews"><i data-icon="review"></i>人工复核<em id="pending" hidden></em></button>
+      <button data-page="metrics"><i data-icon="chart"></i>自测统计</button>
+    </nav>
+    <div class="topend"><span><i data-icon="shield"></i>本地离线</span><time id="clock"></time><button id="guide" type="button" aria-haspopup="dialog" aria-controls="tour"><i data-icon="spark"></i>新手引导</button><button id="help" aria-label="操作说明" title="操作说明"><i data-icon="help"></i></button></div>
+  </div>
+</header>
+<main class="max">
+  <section id="workspace">
+    <div class="bar">
+      <div class="title"><h1>图片检测</h1><span id="modeLabel">单图模式</span></div>
+      <div class="duty">
+        <button id="settings"><i data-icon="clock"></i>值班时段 <b id="window">--:-- 至 --:--</b><i data-icon="settings"></i></button>
+        <div class="toggleWrap"><span id="toggleText">提示已关闭</span><button id="toggle" role="switch" aria-label="开启或关闭提示" aria-checked="false" disabled></button></div>
+      </div>
+    </div>
+    <div class="workspace">
+      <aside id="source" class="card">
+        <label class="drop" for="files" tabindex="0" role="button">
+          <i data-icon="upload"></i>
+          <b>导入本地图片</b>
+          <small>点击或拖入 JPG、PNG</small>
+        </label>
+        <input id="files" type="file" accept="image/jpeg,image/png" multiple hidden>
+        <div class="tabs" id="sourceTabs"><button id="examples" class="active">演示样本</button><button id="local">本地图片<em id="localCount"></em></button></div>
+        <div id="localOptions" hidden>
+          <div class="seg"><button data-mode="single" class="active">逐张检测</button><button data-mode="sequence">连续图片组</button></div>
+          <div class="inputLine" id="intervalLine" hidden><label for="interval">拍摄间隔</label><input type="number" min="1" max="10" step="1" value="5" id="interval"><span>秒</span></div>
+        </div>
+        <div id="library"></div>
+        <div id="sourceFoot"><span><i data-icon="spark"></i>AI 合成 · 非监控素材</span></div>
+      </aside>
+      <section class="card" id="preview">
+        <div class="cardTitle">
+          <h2 id="imageName">图片预览</h2>
+          <div class="inline">
+            <button id="roiOpen" hidden disabled aria-haspopup="dialog" aria-controls="region" title="对单张图片的指定区域再次核验"><i data-icon="crop"></i>框选复核</button>
+            <button id="boxes" aria-pressed="true"><i data-icon="focus"></i>证据框</button>
+            <button class="icon" id="expand" title="放大预览" aria-label="放大预览"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div id="stage">
+          <div id="canvas"><img id="image" alt="待检测图片" draggable="false" hidden><div id="overlay"></div></div>
+          <span id="resolution" hidden></span>
+          <div id="stageEmpty"><i data-icon="image"></i><span>请导入一张图片</span></div>
+          <div class="guide"><s></s><s></s><s></s><s></s></div>
+          <div id="scan" hidden></div>
+        </div>
+        <div id="scopeSwitch" hidden>
+          <div class="seg" aria-label="核验范围"><button id="showFull">整图</button><button id="showRoi">框选区域</button></div>
+          <small id="scopeNote"></small>
+        </div>
+        <div class="film" id="film"></div>
+      </section>
+      <aside class="card" id="report">
+        <div class="cardTitle"><h2>检测结果</h2><small id="elapsed"></small></div>
+        <div id="result" data-state="idle"></div>
+        <div class="action">
+          <button id="run" class="primary" disabled><i data-icon="scan"></i>开始检测</button>
+          <small>仅供人工复核，不自动定性或处置</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="reviews" hidden>
+    <div class="bar">
+      <div class="title"><h1>人工复核</h1><span>仅保留本机记录</span></div>
+      <div class="inline"><button class="secondary" id="export"><i data-icon="download"></i>导出记录</button><button class="secondary" id="clear"><i data-icon="bin"></i>清空记录</button></div>
+    </div>
+    <div id="historyStats" class="counts"></div>
+    <div class="card">
+      <div class="listBar">
+        <div id="historyTabs" class="tabs"><button class="active" data-filter="all">全部检测</button><button data-filter="pending">待复核</button><button data-filter="reviewed">已复核</button></div>
+        <button class="icon" aria-label="刷新记录" title="刷新记录" id="reload"><i data-icon="refresh"></i></button>
+      </div>
+      <div class="tableWrap"><table><thead><tr><th>记录编号</th><th>检测时间</th><th>输入</th><th>检测摘要</th><th>处理耗时</th><th>复核状态</th><th>操作</th></tr></thead><tbody id="history"></tbody></table></div>
+      <div id="historyEmpty" class="empty"><i data-icon="review"></i><strong>暂无记录</strong><span>切换筛选条件或返回工作台进行检测</span></div>
+    </div>
+    <p class="caption">误提示和漏提示仅统计本机保留记录中的人工反馈，不代表准确率。框选核验与整图检测分别计数。历史记录不保存原图。</p>
+  </section>
+  <section id="metrics" hidden>
+    <div class="bar"><div class="title"><h1>自测统计</h1><span>AI 合成样本</span></div><button class="secondary" id="reloadMetrics"><i data-icon="refresh"></i>重新读取</button></div>
+    <div id="metricsBody"></div>
+  </section>
+  <footer>
+    <div><s class="dot" id="ready"></s><span id="model">正在连接本机服务</span><span id="detector" hidden></span><b id="engine"></b></div>
+    <span><i data-icon="lock"></i>图片仅在本机处理 · 不做身份比对</span>
+  </footer>
+</main>
+
+<dialog id="region" aria-labelledby="roiTitle" aria-describedby="roiHelp">
+  <div class="modalTitle"><h2 id="roiTitle">框选复核</h2><button class="icon" data-close aria-label="关闭框选"><i data-icon="x"></i></button></div>
+  <div class="roiBody">
+    <p id="roiHelp">在原图上拖出矩形，可重复拖动重画。核验包裹时请框入完整人体、包裹和地面。</p>
+    <div class="roiGrid">
+      <section>
+        <div class="rowLine"><h3>原图</h3><button id="roiReset"><i data-icon="refresh"></i>清除选区</button></div>
+        <div class="roiSpace" id="roiSpace">
+          <img id="roiImage" alt="原图" draggable="false">
+          <div id="roiSurface"><div id="roiRect" hidden></div></div>
+        </div>
+      </section>
+      <section>
+        <div class="rowLine"><h3>选区预览</h3><small id="roiSize"></small></div>
+        <div class="roiSpace"><canvas id="roiCrop" hidden aria-label="选区放大预览"></canvas><span id="roiEmpty">请先框选区域</span></div>
+      </section>
+    </div>
+    <div id="roiCoords">
+      <span>边界位置（%）</span>
+      <label>左<input type="number" min="0" max="100" step=".1" inputmode="decimal"></label>
+      <label>上<input type="number" min="0" max="100" step=".1" inputmode="decimal"></label>
+      <label>右<input type="number" min="0" max="100" step=".1" inputmode="decimal"></label>
+      <label>下<input type="number" min="0" max="100" step=".1" inputmode="decimal"></label>
+    </div>
+  </div>
+  <div class="modalActions"><span id="roiMsg" role="status"></span><button class="secondary" data-close>取消</button><button id="roiStart" class="primary" disabled><i data-icon="scan"></i>仅检测选区</button></div>
+</dialog>
+<dialog id="options">
+  <form id="config">
+    <div class="modalTitle"><h2>值班设置</h2><button class="icon" type="button" data-close aria-label="关闭"><i data-icon="x"></i></button></div>
+    <div class="formBody">
+      <h3>提示生效时段</h3>
+      <div class="timeFields"><label>开始时间<input type="time" id="start" required></label><span>至</span><label>结束时间<input type="time" id="end" required></label></div>
+      <p id="windowNote"></p>
+      <div class="rules">
+        <label>持续停留阈值<span><input type="number" id="dwell" min="10" max="120" step="1" required>秒</span></label>
+        <label>超大包裹比例<span><input type="number" id="ratio" min="30" max="100" step="1" required>%</span></label>
+      </div>
+      <p>依据本机时间，含开始、不含结束。到期或重启后提示关闭，下一时段需手动开启。</p>
+      <p id="cfgError" class="error" role="alert"></p>
+    </div>
+    <div class="modalActions"><button class="secondary" data-close type="button">取消</button><button class="primary" id="save" type="submit">保存设置</button></div>
+  </form>
+</dialog>
+<dialog id="modal">
+  <div class="modalTitle"><h2 id="modalName"></h2><button class="icon" data-close aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="modalBody" class="formBody"></div>
+  <div class="modalActions" id="modalButtons"></div>
+</dialog>
+<dialog id="tour" aria-labelledby="tourTitle" aria-describedby="tourCopy">
+  <div class="tourTop">
+    <span><i data-icon="spark"></i> 新手引导 <b id="tourCount"></b></span>
+    <button type="button" id="tourSkip" title="Esc 跳过">跳过教程 <i data-icon="x"></i></button>
+  </div>
+  <div class="tourScroll">
+    <div id="tourArt" aria-hidden="true"></div>
+    <div class="tourContent" aria-live="polite" aria-atomic="true">
+      <h2 id="tourTitle"></h2>
+      <p id="tourCopy"></p>
+      <div class="tourTip"><i data-icon="info"></i><span id="tourTipText"></span></div>
+    </div>
+  </div>
+  <div class="tourButtons">
+    <div id="tourProgress" aria-hidden="true"></div>
+    <button type="button" class="secondary" id="tourBack" hidden>上一步</button>
+    <button type="button" class="primary" id="tourNext" autofocus>下一步</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div class="dragCover" hidden>松开以导入本地图片</div>
+</body>
+</html>
