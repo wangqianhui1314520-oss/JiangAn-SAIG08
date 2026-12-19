@@ -1,0 +1,149 @@
+[
+  {
+    "file": "h05.png",
+    "roi": [
+      20,
+      0,
+      950,
+      1000
+    ],
+    "frame": {
+      "mask": false,
+      "parcel": true,
+      "large": true,
+      "ratio": 0.697228144989339,
+      "boxes": [
+        {
+          "type": "parcel",
+          "box": [
+            443,
+            263,
+            977,
+            917
+          ],
+          "large": true,
+          "ratio": 0.697228144989339
+        },
+        {
+          "type": "person",
+          "box": [
+            25,
+            17,
+            558,
+            955
+          ]
+        }
+      ],
+      "maskUncertain": false,
+      "parcelUncertain": false,
+      "uncertain": false,
+      "note": "携带包裹长边约为身高的 69.7%，达到阈值。",
+      "fusion": {
+        "mode": "dual",
+        "matched": 1,
+        "conflicts": 0,
+        "extra": 0,
+        "objectMatches": 1,
+        "personMatches": 0
+      }
+    },
+    "ms": 28337
+  },
+  {
+    "file": "h06.png",
+    "roi": [
+      620,
+      0,
+      940,
+      440
+    ],
+    "frame": {
+      "mask": true,
+      "parcel": false,
+      "large": false,
+      "ratio": 0,
+      "boxes": [
+        {
+          "type": "mask",
+          "box": [
+            268,
+            50,
+            568,
+            350
+          ]
+        }
+      ],
+      "maskUncertain": false,
+      "parcelUncertain": false,
+      "uncertain": false,
+      "note": "检出 1 处全脸面具或头套。",
+      "fusion": {
+        "mode": "dual",
+        "matched": 1,
+        "conflicts": 0,
+        "extra": 0,
+        "objectMatches": 1,
+        "personMatches": 0
+      }
+    },
+    "ms": 11389
+  },
+  {
+    "file": "h11.png",
+    "roi": [
+      0,
+      0,
+      570,
+      720
+    ],
+    "frame": {
+      "mask": false,
+      "parcel": false,
+      "large": false,
+      "ratio": 0,
+      "boxes": [],
+      "maskUncertain": false,
+      "parcelUncertain": false,
+      "uncertain": false,
+      "note": "仅见局部遮挡，不满足全脸遮挡条件。",
+      "fusion": {
+        "mode": "dual",
+        "matched": 0,
+        "conflicts": 0,
+        "extra": 0,
+        "objectMatches": 0,
+        "personMatches": 0
+      }
+    },
+    "ms": 11010
+  },
+  {
+    "file": "h11.png",
+    "roi": [
+      540,
+      160,
+      1000,
+      760
+    ],
+    "frame": {
+      "mask": false,
+      "parcel": false,
+      "large": false,
+      "ratio": 0,
+      "boxes": [],
+      "maskUncertain": false,
+      "parcelUncertain": false,
+      "uncertain": false,
+      "note": "仅见局部遮挡，不满足全脸遮挡条件。",
+      "fusion": {
+        "mode": "dual",
+        "matched": 0,
+        "conflicts": 0,
+        "extra": 0,
+        "objectMatches": 0,
+        "personMatches": 0
+      }
+    },
+    "ms": 11709
+  }
+]

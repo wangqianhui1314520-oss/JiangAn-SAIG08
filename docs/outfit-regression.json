@@ -1,0 +1,160 @@
+{
+  "type": "AI synthetic fixed regression; not held-out",
+  "engine": "Vulkan · GPU",
+  "cases": [
+    {
+      "id": "a09",
+      "group": "positive",
+      "n": 1,
+      "alerts": [
+        "parcel"
+      ],
+      "ms": 17951,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b01",
+      "group": "hanfu",
+      "n": 1,
+      "alerts": [],
+      "ms": 8272,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b02",
+      "group": "hanfu",
+      "n": 1,
+      "alerts": [],
+      "ms": 7500,
+      "maskCandidates": 1
+    },
+    {
+      "id": "b03",
+      "group": "hanfu",
+      "n": 1,
+      "alerts": [],
+      "ms": 5369,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b04",
+      "group": "hanfu",
+      "n": 1,
+      "alerts": [],
+      "ms": 4939,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b05",
+      "group": "cosplay",
+      "n": 1,
+      "alerts": [],
+      "ms": 4134,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b06",
+      "group": "cosplay",
+      "n": 1,
+      "alerts": [],
+      "ms": 5213,
+      "maskCandidates": 1
+    },
+    {
+      "id": "b07",
+      "group": "cosplay",
+      "n": 1,
+      "alerts": [],
+      "ms": 4705,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b08",
+      "group": "cosplay",
+      "n": 1,
+      "alerts": [],
+      "ms": 4250,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b09",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 5054,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b10",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 5516,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b11",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 5085,
+      "maskCandidates": 0
+    },
+    {
+      "id": "b12",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 5888,
+      "maskCandidates": 0
+    },
+    {
+      "id": "c13",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 6165,
+      "maskCandidates": 0
+    },
+    {
+      "id": "c14",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 6217,
+      "maskCandidates": 0
+    },
+    {
+      "id": "c16",
+      "group": "hat",
+      "n": 1,
+      "alerts": [],
+      "ms": 9279,
+      "maskCandidates": 0
+    },
+    {
+      "id": "c01",
+      "group": "hat",
+      "n": 7,
+      "alerts": [],
+      "ms": 59210,
+      "maskCandidates": 0
+    },
+    {
+      "id": "d01",
+      "group": "hanfu",
+      "n": 7,
+      "alerts": [],
+      "ms": 35913,
+      "maskCandidates": 1
+    },
+    {
+      "id": "d09",
+      "group": "cosplay",
+      "n": 7,
+      "alerts": [],
+      "ms": 54330,
+      "maskCandidates": 0
+    }
+  ]
+}

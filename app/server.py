@@ -13,8 +13,9 @@ from fastapi.staticfiles import StaticFiles
 from engine import Worker, ROOT, HOST
 from rules import DEFAULTS, window, decide
 from vision import prepare, analyze_one
+import grounding
 
-PORT = int(os.environ.get("JA08_PORT","18008"))
+PORT = int(os.environ.get("JA08_PORT","19008"))
 DATA = Path(os.environ.get("JA08_DATA",str(ROOT/'.local')))
 DATA.mkdir(exist_ok=True,parents=True)
 DB=DATA/'review.sqlite'
@@ -51,7 +52,9 @@ class Shift:
             self.until=None
             self.generation+=1
         return dict(**self.cfg,enabled=self.until is not None,inWindow=end is not None,
-            ready=worker.ready,engine=worker.engine,model="Qwen3-VL-4B",message=worker.message)
+            ready=worker.ready,engine=worker.engine,model="Qwen3-VL-4B",message=worker.message,
+            dual=grounding.loaded(),roiEnabled=True,version="2.1.0",epoch=self.generation,idle=not started,
+            detector="Grounding DINO Tiny" if grounding.loaded() else "定位模型尚未装载")
     def require(self,epoch=None):
         state=self.check()
         if not state['enabled'] or epoch is not None and epoch!=self.generation:
@@ -77,12 +80,28 @@ class Shift:
         return self.check()
 
 shift=Shift()
+started=False
+if '--no-browser' in sys.argv:
+    worker.message='待加载 · 按需启用'
+def boot():
+    global started
+    with lock:
+        if started: return
+        started=True
+        worker.message='正在加载双模型'
+    try:
+        grounding.get()
+        worker.start()
+    except Exception:
+        worker.message='模型加载失败，请核对离线包与内存后重启'
+
 
 @asynccontextmanager
 async def lifespan(app):
-    worker.start()
+    if '--no-browser' not in sys.argv: boot()
     try: yield
-    finally: worker.stop()
+    finally:
+        if worker.thread.ident is not None: worker.stop()
 
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
 @app.exception_handler(RequestValidationError)
@@ -109,8 +128,13 @@ async def local(req:Request,call_next):
     finally:
         if is_upload: admission.release()
     response.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
-        'Content-Security-Policy':"default-src 'self'; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+        'Content-Security-Policy':"default-src 'self'; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors http://127.0.0.1:19000; form-action 'self'"})
     return response
+
+@app.post('/api/load')
+def load(data:dict):
+    boot()
+    return status()
 
 @app.get('/api/status')
 def status():
@@ -124,12 +148,21 @@ def scene_cut(items):
     # Coarse scene change check, not a person descriptor. Only the current batch is considered.
     if len(items)<2: return False
     first=None
+    prior=[]
     for x in items:
         with Image.open(io.BytesIO(base64.b64decode(x[0].split(',')[1]))) as im:
             tiny=im.resize((24,16))
+            gray=im.convert('L').resize((80,80))
         if first is None: first=tiny
         elif sum(ImageStat.Stat(ImageChops.difference(first,tiny)).mean)/3>43:
             return True
+        # A saved-again JPEG has a new byte hash, not new time evidence.
+        # Only reject almost pixel-identical images, including non-adjacent copies.
+        for previous in prior:
+            hist=ImageChops.difference(gray,previous).histogram()
+            if sum(hist[6:])<=2 and sum(i*n for i,n in enumerate(hist))<.9*6400:
+                raise HTTPException(400,'图片组中有近乎相同的画面，可能是同图转存。请用有独立采样证据的图片或改为单图。')
+        prior.append(gray)
     return False
 
 @app.post('/api/analyze')
@@ -143,10 +176,15 @@ def analyze(data:dict):
     dt=data.get('interval') if mode=='sequence' else 0
     if not isinstance(images,list) or not (mode=='single' and len(images)==1 or mode=='sequence' and 2<=len(images)<=25 and type(dt)==int and 1<=dt<=10):
         raise HTTPException(400,'请选择一张图，或同机位等间隔的 2–25 张静态图片（每隔 1–10 秒）')
+    roi=data.get('roi')
+    if 'roi' in data and (mode!='single' or not isinstance(roi,list) or len(roi)!=4 or
+            any(type(v) is not int or not 0<=v<=1000 for v in roi) or
+            roi[2]-roi[0]<40 or roi[3]-roi[1]<40):
+        raise HTTPException(400,'框选只支持单图，请在画面内选择宽、高均不小于 4% 的区域。')
     if not busy.acquire(blocking=False): raise HTTPException(409,'本机已有检测任务，请稍后再试')
     try:
         started=time.perf_counter()
-        items=[prepare(i) for i in images]
+        items=[prepare(i,roi=roi) if roi else prepare(i) for i in images]
         if len(set(x[-1] for x in items))!=len(items):
             raise HTTPException(400,'存在重复图片，无法据此计算停留，请换用实际连续采样的图片。')
         if any(abs((x[1]/x[2])/(items[0][1]/items[0][2])-1)>.06 for x in items):
@@ -158,7 +196,17 @@ def analyze(data:dict):
             with lock: shift.require(epoch)
             frames.append(analyze_one(item,worker.url,worker.key,cfg['ratio']))
         result=decide(frames,dt,cfg)
-        result.update(ms=round((time.perf_counter()-started)*1000),time=datetime.now().strftime('%Y-%m-%d %H:%M:%S'),interval=dt,thresholds=cfg)
+        if roi:
+            # The image remained local. Only project evidence boxes; time and
+            # subject scale are never borrowed from another image or region.
+            result['roi']=roi
+            left,top,right,bottom=roi
+            for det in frames[0]['boxes']:
+                a,b,c,d=det['box']
+                det['box']=[round(left+a*(right-left)/1000),round(top+b*(bottom-top)/1000),
+                            round(left+c*(right-left)/1000),round(top+d*(bottom-top)/1000)]
+            frames[0]['note']='仅核验选区，未分析框外画面。'+frames[0]['note']
+        result.update(epoch=epoch,ms=round((time.perf_counter()-started)*1000),time=datetime.now().strftime('%Y-%m-%d %H:%M:%S'),interval=dt,thresholds=cfg)
         with lock:
             shift.require(epoch)
             with database() as db:
@@ -169,6 +217,18 @@ def analyze(data:dict):
     except RuntimeError as e: raise HTTPException(503,str(e))
     finally: busy.release()
 
+@app.post('/api/handoff')
+def handoff(data:dict):
+    with lock,database() as db:
+        if type(data.get('id'))!=int or not 1<=data['id']<=2**63-1:
+            raise HTTPException(400,'记录无效')
+        shift.require()
+        row=db.execute('SELECT data FROM history WHERE id=?',(data['id'],)).fetchone()
+        item=json.loads(row[0]) if row else {}
+        if not item.get('alerts') or item.get('review')!='待复核' or item.get('epoch')!=shift.generation:
+            raise HTTPException(409,'本次值班没有可移交的待复核提示。')
+        return {'ok':True}
+
 @app.get('/api/history')
 def history():
     with database() as db:
@@ -177,12 +237,13 @@ def history():
 @app.post('/api/review')
 def review(data:dict):
     i,decision=data.get('id'),data.get('review')
-    if type(i)!=int or not 1<=i<=2**63-1 or decision not in ('已查看','误提示','证据不足'): raise HTTPException(400,'复核选项无效')
+    if type(i)!=int or not 1<=i<=2**63-1 or decision not in ('已查看','误提示','漏提示','证据不足'): raise HTTPException(400,'复核选项无效')
     with lock,database() as db:
         row=db.execute('SELECT data FROM history WHERE id=?',(i,)).fetchone()
         if not row: raise HTTPException(404,'该记录已清除')
         item=json.loads(row[0])
-        if not item['alerts']: raise HTTPException(400,'该记录无待复核提示')
+        if not item['alerts'] and decision!='漏提示' and (item.get('review')!='漏提示' or decision=='误提示'):
+            raise HTTPException(400,'无提示的记录可先标记漏提示')
         item['review']=decision
         db.execute('UPDATE history SET data=? WHERE id=?',(json.dumps(item,ensure_ascii=False),i))
         return dict(item,id=i)
@@ -205,7 +266,12 @@ def samples():
 @app.get('/api/metrics')
 def metrics():
     f=ROOT/'docs'/'metrics.json'
-    return json.loads(f.read_text(encoding='utf-8-sig')) if f.exists() else {}
+    summary=json.loads(f.read_text(encoding='utf-8-sig')) if f.exists() else {}
+    comparison=ROOT/'docs'/'v2'/'comparison.json'
+    if comparison.is_file():
+        report=json.loads(comparison.read_text('utf-8-sig'))
+        summary['comparison']={k:report[k] for k in ('total','date','old','new','paired')}
+    return summary
 
 @app.get('/samples/{filename:path}')
 def sample(filename:str):

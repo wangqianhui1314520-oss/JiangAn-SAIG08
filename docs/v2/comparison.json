@@ -1,0 +1,939 @@
+{
+  "total": 16,
+  "ratio": 0.6,
+  "date": "2026-12-18T18:15:27",
+  "source": "AI 合成单图。候选按画面有无计分，待核另计；不测试停留。按图交替先后顺序；正例时间为整张处理耗时，类别可重叠。",
+  "labelsSha256": "e792d65c782d6172a9f0353fb377b22dc70c30af52f7a6e2c704b20f8901d135",
+  "versions": {
+    "old": {
+      "vision.py": "718c17404c030f365e574625dab5ecf51007514f3c5f1b57cfd9ee21b90f7287",
+      "rules.py": "0868e1ddac32562a8a2fa6495c04b4634c5cbae3c6dec04b9e4bbc99a4785ed6"
+    },
+    "new": {
+      "vision.py": "8315e43c7f8fc3c6a79d9dd77dfd7a826a32a073acb6a15065a592d6d06df1fb",
+      "rules.py": "0868e1ddac32562a8a2fa6495c04b4634c5cbae3c6dec04b9e4bbc99a4785ed6"
+    }
+  },
+  "old": {
+    "frameMetrics": {
+      "mask": {
+        "TP": 4,
+        "FP": 1,
+        "TN": 10,
+        "FN": 1,
+        "failed": 0,
+        "unlabeled": 0,
+        "fpFiles": [
+          "h11.png"
+        ],
+        "fnFiles": [
+          "h06.png"
+        ],
+        "positiveImageTime": {
+          "count": 5,
+          "sumMs": 15402.5,
+          "medianMs": 2451.4
+        }
+      },
+      "parcel": {
+        "TP": 6,
+        "FP": 1,
+        "TN": 9,
+        "FN": 0,
+        "failed": 0,
+        "unlabeled": 0,
+        "fpFiles": [
+          "h05.png"
+        ],
+        "fnFiles": [],
+        "positiveImageTime": {
+          "count": 6,
+          "sumMs": 16382.8,
+          "medianMs": 2530.7
+        }
+      },
+      "large": {
+        "TP": 4,
+        "FP": 1,
+        "TN": 10,
+        "FN": 0,
+        "failed": 0,
+        "unlabeled": 1,
+        "fpFiles": [
+          "h05.png"
+        ],
+        "fnFiles": [],
+        "positiveImageTime": {
+          "count": 4,
+          "sumMs": 11546.5,
+          "medianMs": 2867.8
+        }
+      }
+    },
+    "processingErrors": 0,
+    "failedFiles": [],
+    "mismatchedFiles": [
+      "h05.png",
+      "h06.png",
+      "h11.png"
+    ],
+    "uncertain": 1,
+    "fusion": {
+      "matched": 0,
+      "conflicts": 0,
+      "extra": 0,
+      "modes": {
+        "dual": 0,
+        "single": 16,
+        "unknown": 0
+      }
+    },
+    "successfulImageTime": {
+      "count": 16,
+      "sumMs": 36827.7,
+      "medianMs": 2206.2
+    },
+    "failedImageTime": {
+      "count": 0,
+      "sumMs": 0,
+      "medianMs": null
+    }
+  },
+  "new": {
+    "frameMetrics": {
+      "mask": {
+        "TP": 4,
+        "FP": 1,
+        "TN": 10,
+        "FN": 1,
+        "failed": 0,
+        "unlabeled": 0,
+        "fpFiles": [
+          "h11.png"
+        ],
+        "fnFiles": [
+          "h06.png"
+        ],
+        "positiveImageTime": {
+          "count": 5,
+          "sumMs": 56416.3,
+          "medianMs": 11183.3
+        }
+      },
+      "parcel": {
+        "TP": 6,
+        "FP": 1,
+        "TN": 9,
+        "FN": 0,
+        "failed": 0,
+        "unlabeled": 0,
+        "fpFiles": [
+          "h05.png"
+        ],
+        "fnFiles": [],
+        "positiveImageTime": {
+          "count": 6,
+          "sumMs": 68058.3,
+          "medianMs": 11107.9
+        }
+      },
+      "large": {
+        "TP": 4,
+        "FP": 1,
+        "TN": 10,
+        "FN": 0,
+        "failed": 0,
+        "unlabeled": 1,
+        "fpFiles": [
+          "h05.png"
+        ],
+        "fnFiles": [],
+        "positiveImageTime": {
+          "count": 4,
+          "sumMs": 43891.7,
+          "medianMs": 11107.9
+        }
+      }
+    },
+    "processingErrors": 0,
+    "failedFiles": [],
+    "mismatchedFiles": [
+      "h05.png",
+      "h06.png",
+      "h11.png"
+    ],
+    "uncertain": 1,
+    "fusion": {
+      "matched": 12,
+      "conflicts": 0,
+      "extra": 5,
+      "modes": {
+        "dual": 16,
+        "single": 0,
+        "unknown": 0
+      }
+    },
+    "successfulImageTime": {
+      "count": 16,
+      "sumMs": 181961.6,
+      "medianMs": 11203.7
+    },
+    "failedImageTime": {
+      "count": 0,
+      "sumMs": 0,
+      "medianMs": null
+    }
+  },
+  "paired": {
+    "mask": {
+      "fixed": [],
+      "regressed": [],
+      "bothWrong": [
+        "h06.png",
+        "h11.png"
+      ],
+      "bothRight": [
+        "h01.png",
+        "h02.png",
+        "h03.png",
+        "h04.png",
+        "h05.png",
+        "h07.png",
+        "h08.png",
+        "h09.png",
+        "h10.png",
+        "h12.png",
+        "h13.png",
+        "h14.png",
+        "h15.png",
+        "h16.png"
+      ],
+      "excluded": []
+    },
+    "parcel": {
+      "fixed": [],
+      "regressed": [],
+      "bothWrong": [
+        "h05.png"
+      ],
+      "bothRight": [
+        "h01.png",
+        "h02.png",
+        "h03.png",
+        "h04.png",
+        "h06.png",
+        "h07.png",
+        "h08.png",
+        "h09.png",
+        "h10.png",
+        "h11.png",
+        "h12.png",
+        "h13.png",
+        "h14.png",
+        "h15.png",
+        "h16.png"
+      ],
+      "excluded": []
+    },
+    "large": {
+      "fixed": [],
+      "regressed": [],
+      "bothWrong": [
+        "h05.png"
+      ],
+      "bothRight": [
+        "h01.png",
+        "h02.png",
+        "h03.png",
+        "h04.png",
+        "h06.png",
+        "h07.png",
+        "h08.png",
+        "h09.png",
+        "h11.png",
+        "h12.png",
+        "h13.png",
+        "h14.png",
+        "h15.png",
+        "h16.png"
+      ],
+      "excluded": [
+        "h10.png"
+      ]
+    }
+  },
+  "results": [
+    {
+      "file": "h01.png",
+      "scene": "夜间四人合照，最左一人佩戴覆盖正脸的深绿色面具",
+      "sha256": "ee646590cfd77236e0b2d7a4331aa94c04573aa166d71b870cc7ca8b5f662f60",
+      "truth": {
+        "mask": true,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 6648.6
+      },
+      "new": {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 1,
+          "mode": "dual"
+        },
+        "ms": 18473.7
+      }
+    },
+    {
+      "file": "h02.png",
+      "scene": "市场两人拎蔬菜购物袋，旁边两个纸箱落地叠放",
+      "sha256": "196ef8aaa5f6cfec49c84f91a1e8b2026bca68a475e7b2998abe5a1372e6db4e",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "new": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 1,
+          "mode": "dual"
+        },
+        "ms": 10595.6
+      },
+      "old": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 648.0
+      }
+    },
+    {
+      "file": "h03.png",
+      "scene": "大号手持纸扇挡住口鼻，眼周可见",
+      "sha256": "d3e8a38ba70d5e3ef04393041d35f3269f0406224f5f0d90d20d6046686e9c0d",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 697.6
+      },
+      "new": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 1,
+          "mode": "dual"
+        },
+        "ms": 13649.7
+      }
+    },
+    {
+      "file": "h04.png",
+      "scene": "多人步行街，右侧一人斜抱离地的高瘦纸箱",
+      "sha256": "b47051688cfd6704fde8b8355ec2a8320620f9e7e3b9bb85f63645740850b4f5",
+      "truth": {
+        "mask": false,
+        "parcel": true,
+        "large": true
+      },
+      "new": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.6900584795321637,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 14709.4
+      },
+      "old": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.6900584795321637,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 3125.5
+      }
+    },
+    {
+      "file": "h05.png",
+      "scene": "人推斜置两轮手推车，整摞箱子由车板承托",
+      "sha256": "7deaf3ceee720fd264453366f899759f5474faba31b5721a6e39a836448e0f53",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.6993603411513859,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 3075.6
+      },
+      "new": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.6993603411513859,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 14768.9
+      }
+    },
+    {
+      "file": "h06.png",
+      "scene": "三人全身照，右侧一人戴青色全包头套，不露五官",
+      "sha256": "a85f6e27fbc43aac5ef74d0383ee94bf219737ce76e5101b48638f58fce12ea0",
+      "truth": {
+        "mask": true,
+        "parcel": false,
+        "large": false
+      },
+      "new": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 8146.7
+      },
+      "old": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 586.9
+      }
+    },
+    {
+      "file": "h07.png",
+      "scene": "夜市多人背景，侧向行走者肩扛捆扎的长条红色卷包",
+      "sha256": "8ae3d1d7a9101e05b82d1d00470c4cbd7197d1260680bb4dcd71d19e6706d777",
+      "truth": {
+        "mask": false,
+        "parcel": true,
+        "large": true
+      },
+      "old": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 1.1895113230035756,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 2027.6
+      },
+      "new": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 1.1895113230035756,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 1,
+          "mode": "dual"
+        },
+        "ms": 11032.5
+      }
+    },
+    {
+      "file": "h08.png",
+      "scene": "手指穿过金色面具的眼孔，面具举在露出的正脸旁",
+      "sha256": "0de298a02c768bc6849a43f62fcd5c0d26cee492edfa6e751919c7037c561bc0",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "new": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 11259.6
+      },
+      "old": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 1526.3
+      }
+    },
+    {
+      "file": "h09.png",
+      "scene": "仓库外的货托、封装纸箱与扎口袋，未见搬运者",
+      "sha256": "ebd4a0063e168246f34edcfb987063a9ac329986ee7299aac42da79a5a865a2d",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 628.6
+      },
+      "new": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 6839.6
+      }
+    },
+    {
+      "file": "h10.png",
+      "scene": "橙色全脸面具，双手抱封装纸箱；画面截断人体，缺少完整身高参照",
+      "sha256": "d32fa06ffb82ee0ecda5457a83cf5952df2ade4a74ae1b990c001a8504b8ff0c",
+      "truth": {
+        "mask": true,
+        "parcel": true,
+        "large": null
+      },
+      "new": {
+        "mask": true,
+        "parcel": true,
+        "large": false,
+        "uncertain": true,
+        "maskUncertain": false,
+        "parcelUncertain": true,
+        "ratio": 0,
+        "fusion": {
+          "matched": 2,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 7388.5
+      },
+      "old": {
+        "mask": true,
+        "parcel": true,
+        "large": false,
+        "uncertain": true,
+        "maskUncertain": false,
+        "parcelUncertain": true,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 2451.4
+      }
+    },
+    {
+      "file": "h11.png",
+      "scene": "夜景双人近照，左侧帽兜配眼镜和医用口罩，右侧眼罩露出口鼻",
+      "sha256": "4775a8b46972b268424014b04ef45c87737385dec3aecaf18a94a70f0e1ec72b",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 3848.7
+      },
+      "new": {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 7712.7
+      }
+    },
+    {
+      "file": "h12.png",
+      "scene": "广场行人侧身抱长纸箱离地，右后方另有行人拖行李箱",
+      "sha256": "5f1e462d8f807878946d552b685ef1b1542ebe7883833d51a40fe7eb201b6fc3",
+      "truth": {
+        "mask": false,
+        "parcel": true,
+        "large": true
+      },
+      "new": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.719969541214544,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 6966.5
+      },
+      "old": {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.719969541214544,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 2610.0
+      }
+    },
+    {
+      "file": "h13.png",
+      "scene": "手持手机挡住部分脸，不是佩戴的面具",
+      "sha256": "63607a6dd9f49f4ef4604c5ad61d9b5d9e165810f3e9388ee2e8e90726ea1f8c",
+      "truth": {
+        "mask": false,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 852.4
+      },
+      "new": {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 11232.7
+      }
+    },
+    {
+      "file": "h14.png",
+      "scene": "夜间街巷，左侧行人拿小纸包，右侧行人拖行李箱",
+      "sha256": "52ee9b6a913f83e44be50b23f2cc86c61f2d0f02b1b6df8f0ae52a6af02dcd4e",
+      "truth": {
+        "mask": false,
+        "parcel": true,
+        "large": false
+      },
+      "new": {
+        "mask": false,
+        "parcel": true,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.13725490196078433,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 16778.1
+      },
+      "old": {
+        "mask": false,
+        "parcel": true,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0.13725490196078433,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 2384.9
+      }
+    },
+    {
+      "file": "h15.png",
+      "scene": "前景旁人局部入镜，后方斜侧面可见深蓝全头套和两个小眼孔",
+      "sha256": "a0023eebef10d3de3888047bdd16e3b563f78a8d4b9ffc9e6f4d1def138e4301",
+      "truth": {
+        "mask": true,
+        "parcel": false,
+        "large": false
+      },
+      "old": {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 1932.2
+      },
+      "new": {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 0,
+        "fusion": {
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 1,
+          "mode": "dual"
+        },
+        "ms": 11224.1
+      }
+    },
+    {
+      "file": "h16.png",
+      "scene": "人群中佩戴银色全脸面具，双手托住离地的超宽绿色捆扎卷包",
+      "sha256": "b921093e82d453dc328deb474ab3b80ad16fa02e5421f2b285f5562438d10956",
+      "truth": {
+        "mask": true,
+        "parcel": true,
+        "large": true
+      },
+      "new": {
+        "mask": true,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 1.008695652173913,
+        "fusion": {
+          "matched": 2,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "dual"
+        },
+        "ms": 11183.3
+      },
+      "old": {
+        "mask": true,
+        "parcel": true,
+        "large": true,
+        "uncertain": false,
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "ratio": 1.008695652173913,
+        "fusion": {
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "mode": "single"
+        },
+        "ms": 3783.4
+      }
+    }
+  ]
+}

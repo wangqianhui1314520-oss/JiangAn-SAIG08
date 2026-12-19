@@ -15,29 +15,27 @@ table{width:100%;border-collapse:collapse;font-size:9.5pt}tr{border-bottom:1px s
 footer{font-size:8.5pt;border-top:1px solid #cfdae8;padding-top:9px}
 @media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><main>
-<header><div><b>08　/　特殊装束与遮面提示</b><span>T01　公共安全视觉 AI　　 2026.12.18</span></div>
+<header>
+<div><b>SAIG　/　08　　静态图片 · 人工复核</b><span>Windows x64　/　v2.1.0　/　2026.12.18</span></div>
 <h1>江岸 · 视觉辅助复核系统</h1>
-<p>本地离线分析静态图片。仅提示可见证据，交由人工复核，不推断身份、意图或包裹内容。</p></header>
-<div class="metrics">
-<div>合成案例符合预期<strong>36 / 36</strong><span>本组准确率 100%</span></div>
-<div>正常场景误报<strong>0 / 30</strong><span>本组误报率 0%</span></div>
-<div>遮挡停留命中<strong>1 / 1</strong><span>7 张等间隔图片</span></div>
-<div>超大件命中<strong>4 / 4</strong><span>携带关系与比例</span></div></div>
-<section><h2><em>01</em>提示条件</h2>
-<p><b>全脸遮挡与停留　</b>整图定位后，局部复核是否为覆盖全脸的面具或头套。单图只标候选；同机位图片组按已知间隔、覆盖物位置连续性和场景一致性估算停留，默认阈值 30 秒。重复图片不累计。</p>
-<p><b>超大包裹　</b>需有托抱、肩扛等携带证据。包裹框长边与完整人体框高度的比值默认须达到 60%。尺寸是画面估算，不是物理测量。两项阈值均可配置，并非题面指定值。</p>
-<p><b>值班控制　</b>每次启动默认关闭，须在值班时段内手动启用。支持跨午夜，到期停止提示。仅留本地结构化记录，可清除；不保存导入原图，不做人脸识别、身份比对、服饰分类或自动处置。</p>
-</section>
-<section><h2><em>02</em>自测记录　·　60 张 AI 合成静态图片，36 个案例</h2>
-<table><thead><tr><th>测试内容</th><th>实测结果</th><th>统计口径</th></tr></thead><tbody>
-<tr><td>汉服 / cosplay / 帽子口罩</td><td>0 / 18 误报</td><td>分别 0/5、0/5、0/8，各含 1 组连拍</td></tr>
-<tr><td>其他正常与易混淆场景</td><td>0 / 12 误报</td><td>如手持面具、身旁有箱、小包裹</td></tr>
-<tr><td>单张面具照片</td><td>1 / 1 符合</td><td>检出遮挡，时间未知，无停留提示</td></tr>
-<tr><td>全脸遮挡停留 / 携带超大件</td><td>5 / 5 命中</td><td>各组图片只计一次；失败不计正确</td></tr>
-</tbody></table>
-<p class="small">素材：自制 JA08 Synthetic Scenes（OpenAI image_gen），未使用公开图片集、真人参考图或监控素材。4 组连拍均为模拟时间轴，每 5 秒一张。结果含开发和演示用例，不是独立盲测；样本量小，不能据此保证现场误报率 ≤5%。密集人群、小目标、遮挡或光线突变可能影响判断。每类每图只取一处主要候选。</p></section>
-<section><h2><em>03</em>软件与运行环境</h2>
-<p><a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF">Qwen3-VL-4B-Instruct</a>（Q4_K_M + F16 视觉投影，Apache-2.0）· <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13435">llama.cpp b13435</a>（MIT）<br>Python 3.14.7（PSF）· FastAPI（MIT）· Uvicorn（BSD-3-Clause）· Pillow（MIT-CMU）· SQLite（公有领域）</p></section>
-<div class="band"><p><b>建议配置：</b>Windows 11 x64，16 GB 内存，支持 Vulkan 的 8 GB 独显，解压后预留 5 GB 空间。<br><b>本机实测：</b>i7-12700H / RTX 3070 Laptop 8 GB。模型就绪 9.28 秒，单图中位 1.14 秒，7 图组中位 9.97 秒。解压后运行“一键启动.bat”，等待模型就绪，再手动开启提示。</p></div>
-<footer><span>江岸区公安分局　/　竞赛演示版　·　仅限人工辅助复核</span><span>原始结果：docs/selftest.json　　01 / 01</span></footer>
-</main></html>
+<p>仅提示两类线索：同一位置持续出现的全脸遮挡，以及人直接携带的超大封装包裹。</p>
+</header>
+<div class="metrics"><div><span>独立合成单图</span><strong>16</strong>新旧版配对测试</div><div><span>全脸遮挡正确</span><strong>14 / 16</strong>按图计候选</div><div><span>超大件正确</span><strong>14 / 15</strong>剔除 1 张无标注</div><div><span>新版耗时中位数</span><strong>11.20 s</strong>旧版 2.21 秒</div></div>
+<section><h2><em>01</em>怎么用</h2>
+<p>完整解压，双击「一键启动.bat」。浏览器访问 127.0.0.1:19008，等模型就绪，设置值班时段后手动开启提示。导入 JPG / PNG，点「开始检测」。有疑问时点「框选复核」，保留头肩或完整人体、物件和地面。对照整图与选区，进入「人工复核」记录结果。</p>
+<p class="small">建议 Windows 11 x64、16 GB 以上内存、8 GB Vulkan 独显、10 GB 可用磁盘、Chrome / Edge。也可用 CPU 启动。完整包无需联网、训练或安装。实测平台 i7-12700H / RTX 3070 Laptop 8 GB。</p></section>
+<section><h2><em>02</em>两类提示的证据要求</h2>
+<p><b>持续遮面：</b>单图只显示候选。连续图片组要求同机位、顺序明确、间隔一致。按相近位置的连续采样跨度判断，默认 30 秒。7 张图间隔 5 秒是 6 段，不代表确认了同一人的身份。</p>
+<p><b>超大件：</b>核对是否由人直接提、抱或扛起，再比较物件长边与对应人体框高度，默认阈值 60%。缺少完整身高参照时不作超大件提示。不推测内容物。</p></section>
+<section><h2><em>03</em>免训练模型与许可证</h2>
+<table><tr><th>组件</th><th>许可</th><th>用途</th></tr>
+<tr><td>Grounding DINO Tiny · ONNX</td><td>Apache-2.0</td><td>定位头部、人物和包裹候选，核对空间位置</td></tr>
+<tr><td>Qwen3-VL-4B-Instruct · Q4</td><td>Apache-2.0</td><td>整图及局部核验，区分局部遮挡与携带状态</td></tr>
+<tr><td>ONNX Runtime / llama.cpp</td><td>MIT / MIT</td><td>离线推理；来源、版本和校验值见 licenses/</td></tr></table>
+<p class="small">定位器有时只匹配到人体，不代表模型都确认了物件。示例与自测图由 OpenAI image_gen 合成；未使用真实监控图或外部人像数据集。</p></section>
+<section><h2><em>04</em>自测结果与局限</h2>
+<p>v1.2.1 与 v2.0.0 的 16 张单图结果一致，均无运行失败。全脸遮挡命中 4/5、误检 1/11；携带包裹含小件命中 6/6、误检 1/10；超大件命中 4/4、误检 1/11。误检分母为该项阴性图。</p>
+<p>事后框选找回多人图中的头套，分开框选排除了一次局部遮挡误检；推车上的纸箱仍被误判。复测不计入上方成绩。独立单图不测试持续停留，也未证明指定场景误提示率 ≤5%。</p>
+<p class="small">本版另测服饰负例：汉服 0/5、cosplay 0/5、帽子与口罩组 0/8 误提示（15 张单图、3 组连拍）；3 帧出现遮挡候选。见 docs/outfit-regression.json。</p></section>
+<div class="band"><p><b>人工复核边界</b>　重启默认关闭，时段结束自动关闭。仅处理本地授权静态图，仅手动移交时附本机缩略图。不做人脸识别、身份比对或服饰风格分类；不自动定性或处置。</p></div>
+<footer><span>江岸 · #08　/　离线双模型版</span><span>操作详见「README.md」和「五分钟演示.txt」</span></footer></main></html>

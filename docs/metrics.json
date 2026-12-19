@@ -3,14 +3,40 @@
   "correct": 36,
   "negative": 30,
   "falsePositive": 0,
+  "frameMetrics": {
+    "mask": {
+      "TP": 8,
+      "FN": 0,
+      "FP": 0,
+      "TN": 52,
+      "unlabeled": 0,
+      "failed": 0
+    },
+    "parcel": {
+      "TP": 6,
+      "FN": 0,
+      "FP": 0,
+      "TN": 54,
+      "unlabeled": 0,
+      "failed": 0
+    },
+    "large": {
+      "TP": 4,
+      "FN": 0,
+      "FP": 0,
+      "TN": 56,
+      "unlabeled": 0,
+      "failed": 0
+    }
+  },
   "frames": 60,
-  "coldSec": 9.28,
+  "coldSec": 15.96,
   "engine": "Vulkan · GPU",
-  "date": "2026-12-18T12:45:06",
+  "date": "2026-12-18T14:40:43",
   "processingErrors": 0,
-  "uncertainCases": 0,
-  "medianSingleMs": 1138.5,
-  "medianSeqMs": 9965.0,
+  "uncertainCases": 1,
+  "medianSingleMs": 4707.0,
+  "medianSeqMs": 39194.0,
   "negatives": {
     "cosplay": {
       "n": 5,

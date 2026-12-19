@@ -1,0 +1,399 @@
+[
+  {
+    "alerts": [
+      "parcel"
+    ],
+    "span": 0,
+    "frames": [
+      {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "ratio": 0.7722005129651264,
+        "boxes": [
+          {
+            "type": "parcel",
+            "box": [
+              135,
+              208,
+              877,
+              520
+            ],
+            "large": true,
+            "ratio": 0.7722005129651264
+          },
+          {
+            "type": "person",
+            "box": [
+              262,
+              14,
+              738,
+              978
+            ]
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "携带包裹长边约为身高的 77.2%，达到阈值。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      }
+    ],
+    "dwellStart": null,
+    "dwellEnd": null,
+    "review": "待复核",
+    "ms": 12094,
+    "time": "2026-12-18 18:16:19",
+    "interval": 0,
+    "thresholds": {
+      "start": "00:00",
+      "end": "23:59",
+      "dwell": 30,
+      "ratio": 0.6
+    },
+    "id": 1
+  },
+  {
+    "alerts": [
+      "parcel"
+    ],
+    "span": 0,
+    "frames": [
+      {
+        "mask": false,
+        "parcel": true,
+        "large": true,
+        "ratio": 0.7712570171982395,
+        "boxes": [
+          {
+            "type": "parcel",
+            "box": [
+              137,
+              208,
+              878,
+              520
+            ],
+            "large": true,
+            "ratio": 0.7712570171982395
+          },
+          {
+            "type": "person",
+            "box": [
+              262,
+              14,
+              729,
+              975
+            ]
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "仅核验选区，未分析框外画面。携带包裹长边约为身高的 77.1%，达到阈值。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      }
+    ],
+    "dwellStart": null,
+    "dwellEnd": null,
+    "review": "待复核",
+    "roi": [
+      60,
+      0,
+      940,
+      1000
+    ],
+    "ms": 8654,
+    "time": "2026-12-18 18:16:29",
+    "interval": 0,
+    "thresholds": {
+      "start": "00:00",
+      "end": "23:59",
+      "dwell": 30,
+      "ratio": 0.6
+    },
+    "id": 2
+  },
+  {
+    "alerts": [
+      "dwell"
+    ],
+    "span": 30,
+    "frames": [
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              460,
+              33,
+              550,
+              153
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      },
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              458,
+              50,
+              545,
+              150
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      },
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              460,
+              38,
+              550,
+              153
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      },
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              460,
+              38,
+              550,
+              150
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      },
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              460,
+              48,
+              550,
+              150
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      },
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              458,
+              48,
+              550,
+              153
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      },
+      {
+        "mask": true,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [
+          {
+            "type": "mask",
+            "box": [
+              460,
+              28,
+              552,
+              153
+            ],
+            "dwell": true
+          }
+        ],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "检出 1 处全脸面具或头套。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 1,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 1,
+          "personMatches": 0
+        }
+      }
+    ],
+    "dwellStart": 0,
+    "dwellEnd": 6,
+    "review": "待复核",
+    "ms": 59542,
+    "time": "2026-12-18 18:17:29",
+    "interval": 5,
+    "thresholds": {
+      "start": "00:00",
+      "end": "23:59",
+      "dwell": 30,
+      "ratio": 0.6
+    },
+    "id": 3
+  },
+  {
+    "alerts": [],
+    "span": 0,
+    "frames": [
+      {
+        "mask": false,
+        "parcel": false,
+        "large": false,
+        "ratio": 0,
+        "boxes": [],
+        "maskUncertain": false,
+        "parcelUncertain": false,
+        "uncertain": false,
+        "note": "仅见局部遮挡，不满足全脸遮挡条件。",
+        "fusion": {
+          "mode": "dual",
+          "matched": 0,
+          "conflicts": 0,
+          "extra": 0,
+          "objectMatches": 0,
+          "personMatches": 0
+        }
+      }
+    ],
+    "dwellStart": null,
+    "dwellEnd": null,
+    "review": "无需复核",
+    "ms": 9331,
+    "time": "2026-12-18 18:17:39",
+    "interval": 0,
+    "thresholds": {
+      "start": "00:00",
+      "end": "23:59",
+      "dwell": 30,
+      "ratio": 0.6
+    },
+    "id": 4
+  }
+]

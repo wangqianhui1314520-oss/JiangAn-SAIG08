@@ -30,3 +30,10 @@
    未引入第三方公开图集或真实监控。来源和生成记录见 samples/来源与测试约定.md 及 prompts.txt。
    盲测请使用另备、获准使用的图片。清单中的分组仅用于评估，不作为模型输入或推理输出。
 
+5. v2.0 定位器、推理库及额外测试素材
+   Grounding DINO Tiny（IDEA Research；onnx-community 量化转换），Apache-2.0。
+   固定仓库、模型版本、SHA-256 及改动说明见 Grounding-DINO-NOTICE.txt。
+   ONNX Runtime 1.31.0 CPU (MIT)；NumPy 2.5.2 (BSD-3-Clause) 等分发说明见 runtime/VERSIONS.md、
+   runtime/packages/onnxruntime/ 和相应 dist-info 目录。本应用使用本地模型文件，不使用云推理。
+   tests/challenge、tests/holdout、tests/unseen 各 16 张为额外 AI 合成测试素材，来源和标注见各目录。
+   其中 holdout 已用于开发回归；本次版本对比独立样本为 unseen。
