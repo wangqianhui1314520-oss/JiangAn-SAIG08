@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <title>江岸 · 视觉辅助复核系统</title>
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
+<script src="/theme.js"></script>
 <script defer src="/app.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
       <button data-page="reviews"><i data-icon="review"></i>人工复核<em id="pending" hidden></em></button>
       <button data-page="metrics"><i data-icon="chart"></i>自测统计</button>
     </nav>
-    <div class="topend"><span><i data-icon="shield"></i>本地离线</span><time id="clock"></time><button id="guide" type="button" aria-haspopup="dialog" aria-controls="tour"><i data-icon="spark"></i>新手引导</button><button id="help" aria-label="操作说明" title="操作说明"><i data-icon="help"></i></button></div>
+    <div class="topend"><span><i data-icon="shield"></i>本地离线</span><button id="themeToggle" type="button" title="切换深浅主题">深色</button><time id="clock"></time><button id="guide" type="button" aria-haspopup="dialog" aria-controls="tour"><i data-icon="spark"></i>新手引导</button><button id="help" aria-label="操作说明" title="操作说明"><i data-icon="help"></i></button></div>
   </div>
 </header>
 <main class="max">
